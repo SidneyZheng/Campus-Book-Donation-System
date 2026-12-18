@@ -1,0 +1,25 @@
+# Local credentials and connection profiles
+.env
+.env.*
+!.env.example
+.my.cnf
+.mylogin.cnf
+*.pem
+*.key
+
+# Local exports, backups and database files
+backups/
+dumps/
+*.dump
+*.sql.bak
+*.sql.gz
+*.sql~
+*.ibd
+*.log
+*.zip
+
+# Editor and OS metadata
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
