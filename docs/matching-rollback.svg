@@ -1,0 +1,28 @@
+<svg role="img" aria-labelledby="title desc" viewBox="0 0 900 202" width="900" height="202" xmlns="http://www.w3.org/2000/svg">
+<title id="title">两轮配书事务的受影响行数</title>
+<desc id="desc">依次插入匹配 M101、更新书籍 B011、更新申请 D001。第一轮分别影响 1、1、1 行，回滚以恢复样本。第二轮分别影响 1、1、0 行，显式回滚撤销前两步。</desc>
+<rect x="0" y="0" width="900" height="202" rx="9" fill="#f6f8fa" stroke="#d4dee7"/>
+<text x="103" y="34" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#172b41" text-anchor="middle">插入匹配 M101</text>
+<text x="310" y="34" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#172b41" text-anchor="middle">更新书籍 B011</text>
+<text x="515" y="34" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#172b41" text-anchor="middle">更新申请 D001</text>
+<rect x="26" y="57" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="103" y="86" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 行</text>
+<text x="207" y="87" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="233" y="57" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="310" y="86" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 行</text>
+<text x="414" y="87" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="438" y="57" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="515" y="86" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 行</text>
+<text x="627" y="78" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#172b41" text-anchor="start">正常路径</text>
+<text x="627" y="101" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" fill="#445971" text-anchor="start">演示后回滚，恢复样本</text>
+<rect x="26" y="126" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="103" y="155" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 行</text>
+<text x="207" y="156" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="233" y="126" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="310" y="155" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 行</text>
+<text x="414" y="156" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="438" y="126" width="154" height="46" rx="5" fill="#ffebe6" stroke="#ee9787"/>
+<text x="515" y="155" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#a22e15" text-anchor="middle">0 行 · 条件未命中</text>
+<text x="627" y="147" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#a22e15" text-anchor="start">状态冲突</text>
+<text x="627" y="170" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" fill="#445971" text-anchor="start">显式回滚，撤销前两步</text>
+</svg>

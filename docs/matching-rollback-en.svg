@@ -1,0 +1,28 @@
+<svg role="img" aria-labelledby="title desc" viewBox="0 0 900 202" width="900" height="202" xmlns="http://www.w3.org/2000/svg">
+<title id="title">Rows affected in two allocation transactions</title>
+<desc id="desc">Insert M101, update B011, then update D001. All three writes affect one row in the first run. The last write affects zero rows in the second run. Both transactions explicitly roll back.</desc>
+<rect x="0" y="0" width="900" height="202" rx="9" fill="#f6f8fa" stroke="#d4dee7"/>
+<text x="103" y="34" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#172b41" text-anchor="middle">Insert match M101</text>
+<text x="310" y="34" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#172b41" text-anchor="middle">Update book B011</text>
+<text x="515" y="34" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#172b41" text-anchor="middle">Update request D001</text>
+<rect x="26" y="57" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="103" y="86" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 row</text>
+<text x="207" y="87" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="233" y="57" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="310" y="86" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 row</text>
+<text x="414" y="87" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="438" y="57" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="515" y="86" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 row</text>
+<text x="627" y="78" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#172b41" text-anchor="start">Expected state</text>
+<text x="627" y="101" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" fill="#445971" text-anchor="start">Roll back to reset the sample.</text>
+<rect x="26" y="126" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="103" y="155" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 row</text>
+<text x="207" y="156" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="233" y="126" width="154" height="46" rx="5" fill="#e0f3ec" stroke="#9ccfba"/>
+<text x="310" y="155" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#12614c" text-anchor="middle">1 row</text>
+<text x="414" y="156" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="500" fill="#566f86" text-anchor="middle">→</text>
+<rect x="438" y="126" width="154" height="46" rx="5" fill="#ffebe6" stroke="#ee9787"/>
+<text x="515" y="155" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="600" fill="#a22e15" text-anchor="middle">0 rows · no match</text>
+<text x="627" y="147" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#a22e15" text-anchor="start">State mismatch</text>
+<text x="627" y="170" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" fill="#445971" text-anchor="start">Roll back the first two writes.</text>
+</svg>

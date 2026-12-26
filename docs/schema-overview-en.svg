@@ -1,0 +1,141 @@
+<svg role="img" aria-labelledby="title desc" viewBox="0 0 900 850" width="900" height="850" xmlns="http://www.w3.org/2000/svg">
+<title id="title">Campus book donations — nine tables and ten foreign keys</title>
+<desc id="desc">Blue headers mark donated_book, matching and demand. The matching table allows multiple copies per request and only one match per book. Arrows point to referenced tables.</desc>
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+<path d="M0 0L6 3.5L0 7Z" fill="#617f99"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="900" height="850" rx="5" fill="white" stroke="none"/>
+<text x="8" y="31" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" fill="#172b41" text-anchor="start">9 tables  ·  10 foreign keys</text>
+<text x="8" y="65" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#145a9a" text-anchor="start">PK</text>
+<text x="32" y="65" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" fill="#172b41" text-anchor="start">Primary</text>
+<text x="99" y="65" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#066b65" text-anchor="start">FK</text>
+<text x="121" y="65" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" fill="#172b41" text-anchor="start">Foreign</text>
+<text x="185" y="65" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#066b65" text-anchor="start">UQ</text>
+<text x="210" y="65" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="400" fill="#172b41" text-anchor="start">Unique</text>
+<text x="8" y="98" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400" fill="#475e74" text-anchor="start">Arrows point to referenced tables.</text>
+<rect x="331" y="6" width="238" height="130" rx="6" fill="white" stroke="#6a9dcc"/>
+<rect x="332" y="7" width="236" height="32" rx="5" fill="#dfedfc" stroke="none"/>
+<text x="343" y="29" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#145a9a" text-anchor="start">matching</text>
+<text x="557" y="29" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#145a9a" text-anchor="end">Allocation</text>
+<text x="343" y="60" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">matching_id</text>
+<text x="557" y="60" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="343" y="82" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">book_id</text>
+<text x="557" y="82" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK · UQ</text>
+<text x="343" y="104" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">demand_id</text>
+<text x="557" y="104" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="343" y="126" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">matched_at</text>
+<rect x="656" y="6" width="238" height="152" rx="6" fill="white" stroke="#9cb2c6"/>
+<rect x="657" y="7" width="236" height="32" rx="5" fill="#edf3f8" stroke="none"/>
+<text x="668" y="29" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#172b41" text-anchor="start">exchange</text>
+<text x="882" y="29" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#475e74" text-anchor="end">Handover</text>
+<text x="668" y="60" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">exchange_id</text>
+<text x="882" y="60" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="668" y="82" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">matching_id</text>
+<text x="882" y="82" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK · UQ</text>
+<text x="668" y="104" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">created_at</text>
+<text x="668" y="126" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">completed_at</text>
+<text x="668" y="148" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">status</text>
+<rect x="6" y="190" width="238" height="196" rx="6" fill="white" stroke="#6a9dcc"/>
+<rect x="7" y="191" width="236" height="32" rx="5" fill="#dfedfc" stroke="none"/>
+<text x="18" y="213" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#145a9a" text-anchor="start">donated_book</text>
+<text x="232" y="213" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#145a9a" text-anchor="end">Copy</text>
+<text x="18" y="244" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">book_id</text>
+<text x="232" y="244" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="18" y="266" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">title</text>
+<text x="18" y="288" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">author</text>
+<text x="18" y="310" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">subject</text>
+<text x="18" y="332" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">donor_id</text>
+<text x="232" y="332" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="18" y="354" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">donation_date</text>
+<text x="18" y="376" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">status</text>
+<rect x="331" y="248" width="238" height="108" rx="6" fill="white" stroke="#9cb2c6"/>
+<rect x="332" y="249" width="236" height="32" rx="5" fill="#edf3f8" stroke="none"/>
+<text x="343" y="271" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#172b41" text-anchor="start">student</text>
+<text x="557" y="271" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#475e74" text-anchor="end">Student</text>
+<text x="343" y="302" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">student_id</text>
+<text x="557" y="302" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="343" y="324" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">name</text>
+<text x="343" y="346" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">gender</text>
+<rect x="656" y="190" width="238" height="218" rx="6" fill="white" stroke="#6a9dcc"/>
+<rect x="657" y="191" width="236" height="32" rx="5" fill="#dfedfc" stroke="none"/>
+<text x="668" y="213" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#145a9a" text-anchor="start">demand</text>
+<text x="882" y="213" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#145a9a" text-anchor="end">Request</text>
+<text x="668" y="244" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">demand_id</text>
+<text x="882" y="244" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="668" y="266" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">student_id</text>
+<text x="882" y="266" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="668" y="288" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">title</text>
+<text x="668" y="310" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">author</text>
+<text x="668" y="332" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">subject</text>
+<text x="668" y="354" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">quantity</text>
+<text x="668" y="376" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">created_at</text>
+<text x="668" y="398" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">status</text>
+<rect x="331" y="403" width="238" height="196" rx="6" fill="white" stroke="#9cb2c6"/>
+<rect x="332" y="404" width="236" height="32" rx="5" fill="#edf3f8" stroke="none"/>
+<text x="343" y="426" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#172b41" text-anchor="start">approval</text>
+<text x="557" y="426" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#475e74" text-anchor="end">Review</text>
+<text x="343" y="457" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">approval_id</text>
+<text x="557" y="457" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="343" y="479" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">book_id</text>
+<text x="557" y="479" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="343" y="501" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">demand_id</text>
+<text x="557" y="501" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="343" y="523" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">admin_id</text>
+<text x="557" y="523" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="343" y="545" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">result</text>
+<text x="343" y="567" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">remarks</text>
+<text x="343" y="589" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">created_at</text>
+<rect x="331" y="666" width="238" height="174" rx="6" fill="white" stroke="#9cb2c6"/>
+<rect x="332" y="667" width="236" height="32" rx="5" fill="#edf3f8" stroke="none"/>
+<text x="343" y="689" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#172b41" text-anchor="start">admin</text>
+<text x="557" y="689" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#475e74" text-anchor="end">Admin</text>
+<text x="343" y="720" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">admin_id</text>
+<text x="557" y="720" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="343" y="742" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">name</text>
+<text x="343" y="764" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">phone_number</text>
+<text x="557" y="764" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">UQ</text>
+<text x="343" y="786" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">password_hash</text>
+<text x="343" y="808" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">created_at</text>
+<text x="343" y="830" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">status</text>
+<rect x="6" y="666" width="238" height="86" rx="6" fill="white" stroke="#9cb2c6"/>
+<rect x="7" y="667" width="236" height="32" rx="5" fill="#edf3f8" stroke="none"/>
+<text x="18" y="689" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#172b41" text-anchor="start">system_admin</text>
+<text x="232" y="689" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#475e74" text-anchor="end">Role</text>
+<text x="18" y="720" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">admin_id</text>
+<text x="232" y="720" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK · FK</text>
+<text x="18" y="742" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">granted_at</text>
+<rect x="656" y="666" width="238" height="174" rx="6" fill="white" stroke="#9cb2c6"/>
+<rect x="657" y="667" width="236" height="32" rx="5" fill="#edf3f8" stroke="none"/>
+<text x="668" y="689" font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" fill="#172b41" text-anchor="start">statistics</text>
+<text x="882" y="689" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="500" fill="#475e74" text-anchor="end">Report</text>
+<text x="668" y="720" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">statistics_id</text>
+<text x="882" y="720" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#145a9a" text-anchor="end">PK</text>
+<text x="668" y="742" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">admin_id</text>
+<text x="882" y="742" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" font-weight="700" fill="#066b65" text-anchor="end">FK</text>
+<text x="668" y="764" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">report_created_at</text>
+<text x="668" y="786" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">statistics_date</text>
+<text x="668" y="808" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">statistics_type</text>
+<text x="668" y="830" font-family="Consolas, Menlo, monospace" font-size="16" font-weight="400" fill="#172b41" text-anchor="start">statistics_result</text>
+<path d="M331 77 H286 V166 H125 V189" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="331" cy="77" r="3.4" fill="#126e72"/>
+<path d="M569 99 H604 V175 H773 V189" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="569" cy="99" r="3.4" fill="#126e72"/>
+<path d="M656 77 H628 V55 H570" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="656" cy="77" r="3.4" fill="#126e72"/>
+<path d="M244 327 H283 V297 H330" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="244" cy="327" r="3.4" fill="#126e72"/>
+<path d="M656 261 H612 V297 H570" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="656" cy="261" r="3.4" fill="#126e72"/>
+<path d="M331 474 H125 V387" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="331" cy="474" r="3.4" fill="#126e72"/>
+<path d="M569 496 H773 V409" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="569" cy="496" r="3.4" fill="#126e72"/>
+<path d="M331 518 H290 V630 H448 V665" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="331" cy="518" r="3.4" fill="#126e72"/>
+<path d="M244 715 H330" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="244" cy="715" r="3.4" fill="#126e72"/>
+<path d="M656 737 H612 V715 H570" fill="none" stroke="#617f99" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="656" cy="737" r="3.4" fill="#126e72"/>
+</svg>
