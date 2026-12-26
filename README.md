@@ -1,50 +1,93 @@
-# 校园旧书公益系统 · Campus Book Donation
+# 校园旧书公益系统
 
-用 MySQL 记录一本旧书从捐赠、审核、分配到交接的过程。一条求书需求可以申请多本书，每本实体书都有独立编号。
+学生可以捐出闲置教材，也可以一次申请多本书。管理员审核申请，逐本分配，再按匹配记录安排线下交接。这个 MySQL 项目用一组可复现的样本，展示如何追踪每本书的去向和每条申请的进度。
 
-**MySQL 8.0.31 实测** · 9 张表 · 85 条演示记录 · 7 个业务查询
+[九表关系图](docs/campus-book-erd.svg) · [设计与业务规则](docs/database-design.md) · [业务查询](sql/03_queries.sql) · [验证记录](docs/verification.md)
 
-## 先看一个例子
+| 数据库 | 业务数据 | 查询与视图 | 验证 |
+|---|---|---|---|
+| MySQL 8.0.31 · InnoDB | 9 张表，245 条演示记录 | 11 条查询，5 个视图 | 6 项一致性检查，11 项约束测试 |
 
-Sam 申请了两本《Java程序设计》。查看需求进度时，管理员只需要看到一行。
+## 同一条申请，如何分批配书？
 
-| 需求 | 申请人 | 申请本数 | 已分配 | 尚缺 |
-|---|---|---:|---:|---:|
-| D010 | Sam | 2 | 2 | 0 |
+`demand` 记录申请，`donated_book` 为每本实体书分配独立编号。`matching` 每行关联一条申请和一本书。每次匹配可以单独生成交接单，因此管理员可以先交付已到的书。
 
-安排交接时，需要区分两本实体书。运行查询 04 和 06 可以逐本追溯。
+[配书进度视图](sql/05_views.sql) 按申请编号汇总。读结果时，先看这三列。
 
-| 匹配 | 实体书 | 捐赠人 | 交接单 | 状态 |
-|---|---|---|---|---|
-| M002 | B015 | Lucyna Kushinada | E002 | Pending |
-| M003 | B016 | David Martinez | E003 | Pending |
-
-D010 已经配齐，两本书仍在等待交接。另一个例子是 M006，它已经分配到 B019，还没有交接单。查询 05 专门找出这种遗漏。
-
-## 在 MySQL Workbench 中运行
-
-准备 MySQL 8.0.16 或更高的 8.0 版本、建库权限和一个未使用的库名 `campus_book_demo`。文件使用 UTF-8。建议在本地测试实例运行。
-
-按顺序分别打开以下文件，每个文件单独执行。前两个脚本仅在新库初始化时执行一次。如果同名库已存在或任一步报错，请停止后续脚本，检查连接与报错位置。脚本不删除已有数据库。
-
-| 顺序 | 文件 | 结果 |
+| 字段 | 含义 | 计算方式 |
 |---|---|---|
-| 1 | [01_schema.sql](sql/01_schema.sql) | 创建演示库、九张表及约束 |
-| 2 | [02_seed.sql](sql/02_seed.sql) | 在一个事务中导入演示数据。若执行中断，在原会话执行 `ROLLBACK` |
-| 3 | [03_queries.sql](sql/03_queries.sql) | 查看审核队列、捐赠量、配书进度、匹配明细、交接遗漏、交接名单和审核量 |
-| 4 | [04_verify.sql](sql/04_verify.sql) | 核对表行数和六项业务规则。初始数据的 violations 应全部为 0 |
+| `quantity` | 原始申请本数 | 取申请单上的数量 |
+| `allocated` | 已分配本数 | 每条匹配对应一本书，统计非空匹配编号 |
+| `remaining` | 尚缺本数 | 原始申请本数减去已分配本数 |
 
-命令行用户也可以在项目根目录打开终端，运行 `mysql --default-character-set=utf8mb4 -u YOUR_USER -p`，随后在 MySQL 客户端逐条执行以下命令。
+### Sam 的两条申请
 
 ```sql
-SOURCE sql/01_schema.sql
-SOURCE sql/02_seed.sql
-SOURCE sql/03_queries.sql
-SOURCE sql/04_verify.sql
+SELECT demand_id, title, quantity, allocated, remaining
+FROM demand_progress
+WHERE demand_id IN ('D010', 'D045')
+ORDER BY demand_id;
 ```
 
-## 项目范围
+| demand_id | title | quantity | allocated | remaining |
+|---|---|---:|---:|---:|
+| D010 | Java程序设计 | 2 | 2 | 0 |
+| D045 | 英语阅读 | 2 | 1 | 1 |
 
-本仓库提供数据库结构、样本、查询和验证记录。实际登录、自动配书、并发控制和状态联动仍待开发。管理员手机号是模拟编号，`DEMO_ONLY` 是无登录功能的占位值。
+管理员下一轮只需为 Sam 补一本《英语阅读》。如果要核对已经分出的两本《Java程序设计》，可以沿着匹配编号找到各自的交接单。
 
-[表关系与业务规则](docs/database-design.md) · [验证记录与复测方法](docs/verification.md)
+| demand_id | book_id | matching_id | exchange_id | status |
+|---|---|---|---|---|
+| D010 | B015 | M002 | E002 | Pending |
+| D010 | B016 | M003 | E003 | Pending |
+
+**配齐和交接是两个独立进度。** D010 已经配齐，两张交接单仍待处理。连接明细后，申请数量 2 会出现两次，直接累加就会误报为 4 本。[查询 03](sql/03_queries.sql) 保留原始数量，并用 `COUNT(m.matching_id)` 统计分配本数。
+
+## 数据库如何处理异常？
+
+| 场景 | 处理方式 |
+|---|---|
+| 两条申请想分配同一本实体书 | `matching.book_id` 有唯一约束，重复分配会触发错误 1062 |
+| 一次审核同时关联书籍和申请 | `CHECK` 要求两种审核对象恰好选一个 |
+| 匹配已写入，申请状态更新却影响 0 行 | [事务演示](sql/06_transaction.sql) 逐步检查影响行数，显式回滚后核对三张表 |
+| 捐赠者信息缺失 | [待交接查询](sql/03_queries.sql) 保留交接单，捐赠者显示为 `Anonymous` |
+
+## 查询计划对比
+
+[执行计划实验](sql/07_explain.sql) 固定捐赠者和书籍状态，比较联合索引 `(donor_id, status)` 对查询的影响。以下是演示库的实测计划，`rows` 是估计值，不能直接换算为提速比例。
+
+| 查询 | key | rows | Extra |
+|---|---|---:|---|
+| 只取书籍编号、捐赠者学号和状态 | idx_student_stats | 6 | Using index |
+| 增加书名 | idx_student_stats | 6 | NULL |
+| 第一条查询临时忽略该索引 | NULL | 43 | Using where |
+
+前两条查询定位相同的记录。书籍编号是主键，可以直接从二级索引读取。书名没有包含在该索引中，第二条查询需要回表。
+
+<details>
+<summary>在 MySQL Workbench 或命令行中运行</summary>
+
+准备 MySQL 8.0.16 及以上的 8.0 版本和可创建数据库、表、视图的账号。下载并解压仓库或克隆到本地。在空白测试环境中使用新连接，确保不存在同名库 `campus_book_demo`。脚本不会自动删除旧库。
+
+Workbench 中按顺序完整执行每个文件。命令行可在仓库根目录启动 `mysql --default-character-set=utf8mb4 -u YOUR_USER -p`，逐条输入下表命令。遇错请停止，若导入或事务演示中断，在同一连接执行 `ROLLBACK;`。
+
+| 脚本 | 命令 | 用途 |
+|---|---|---|
+| [01](sql/01_schema.sql) | `SOURCE sql/01_schema.sql` | 创建数据库、表和索引，仅执行一次 |
+| [02](sql/02_seed.sql) | `SOURCE sql/02_seed.sql` | 导入样本，仅执行一次 |
+| [03](sql/03_queries.sql) | `SOURCE sql/03_queries.sql` | 运行 11 条业务查询 |
+| [04](sql/04_verify.sql) | `SOURCE sql/04_verify.sql` | 核对行数及 6 项一致性检查 |
+| [05](sql/05_views.sql) | `SOURCE sql/05_views.sql` | 创建 5 个视图，运行首页示例前先执行本步 |
+| [06](sql/06_transaction.sql) | `SOURCE sql/06_transaction.sql` | 验证正常写入和状态冲突，两轮均回滚 |
+| [07](sql/07_explain.sql) | `SOURCE sql/07_explain.sql` | 对比 3 组执行计划 |
+
+</details>
+
+<details>
+<summary>项目范围与后续规划</summary>
+
+当前版本覆盖数据库层。演示数据采用化名和模拟联系方式，`DEMO_ONLY` 是密码占位符。事务示例按固定步骤回滚，实际业务仍需要后端检查受影响行数、处理错误并决定提交或回滚。
+
+后续计划用 Java 与 Spring Boot 实现业务接口，优先处理并发配书超量、取消交接后的书籍释放和历史追踪。
+
+</details>

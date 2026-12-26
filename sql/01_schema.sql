@@ -7,7 +7,7 @@ CREATE TABLE student (
     gender CHAR(1) CHECK (gender IN ('M','F'))
 ) ENGINE=InnoDB;
 
-CREATE TABLE book (
+CREATE TABLE donated_book (
     book_id VARCHAR(20) PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
     author VARCHAR(100),
@@ -15,6 +15,7 @@ CREATE TABLE book (
     donor_id VARCHAR(20),
     donation_date DATE,
     status VARCHAR(20) CHECK (status IN ('Pending','Approved','Matched','Exchanged')),
+    INDEX idx_student_stats (donor_id, status),
     FOREIGN KEY (donor_id) REFERENCES student(student_id)
 ) ENGINE=InnoDB;
 
@@ -28,6 +29,8 @@ CREATE TABLE demand (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(20) NOT NULL DEFAULT 'Pending'
         CHECK (status IN ('Pending','Approved','Rejected','PartiallyMatched','Matched','Cancelled')),
+    INDEX idx_sidandstatus (student_id, status),
+    INDEX idx_subject_status (subject, status),
     FOREIGN KEY (student_id) REFERENCES student(student_id)
 ) ENGINE=InnoDB;
 
@@ -36,7 +39,7 @@ CREATE TABLE matching (
     book_id VARCHAR(20) NOT NULL UNIQUE,
     demand_id VARCHAR(20) NOT NULL,
     matched_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (book_id) REFERENCES book(book_id),
+    FOREIGN KEY (book_id) REFERENCES donated_book(book_id),
     FOREIGN KEY (demand_id) REFERENCES demand(demand_id)
 ) ENGINE=InnoDB;
 
@@ -70,7 +73,7 @@ CREATE TABLE approval (
     CHECK ((book_id IS NOT NULL AND demand_id IS NULL)
         OR (book_id IS NULL AND demand_id IS NOT NULL)),
     FOREIGN KEY (admin_id) REFERENCES admin(admin_id),
-    FOREIGN KEY (book_id) REFERENCES book(book_id),
+    FOREIGN KEY (book_id) REFERENCES donated_book(book_id),
     FOREIGN KEY (demand_id) REFERENCES demand(demand_id)
 ) ENGINE=InnoDB;
 

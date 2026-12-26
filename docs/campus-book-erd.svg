@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1320" viewBox="0 0 1320 1320" font-family="Segoe UI,Arial,sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">校园旧书公益系统 · 数据库关系图</title><desc id="desc">九张表，十个外键。每本实体书至多匹配一次，每条申请可以匹配多本书。每次审核只能关联一本书或一条需求。</desc>
+<rect x="0" y="0" width="1320" height="1320" rx="18" fill="#f6f8fa" stroke="none"/>
+<text x="34" y="71" fill="#07674f" font-size="17" font-weight="700" text-anchor="start">CAMPUS BOOK   /   MYSQL</text>
+<text x="34" y="119" fill="#1f2937" font-size="34" font-weight="700" text-anchor="start">校园旧书公益系统</text>
+<text x="34" y="157" fill="#45596f" font-size="18" font-weight="400" text-anchor="start">9 张表   ·   10 个外键   ·   InnoDB</text>
+<rect x="34" y="182" width="358" height="1" rx="0" fill="#bbc8d5" stroke="none"/>
+<text x="34" y="222" fill="#925116" font-size="17" font-weight="700" text-anchor="start">PK</text>
+<text x="67" y="222" fill="#1f2937" font-size="17" font-weight="400" text-anchor="start">主键</text>
+<text x="144" y="222" fill="#1559a2" font-size="17" font-weight="700" text-anchor="start">FK</text>
+<text x="177" y="222" fill="#1f2937" font-size="17" font-weight="400" text-anchor="start">外键</text>
+<text x="254" y="222" fill="#07674f" font-size="17" font-weight="700" text-anchor="start">UK</text>
+<text x="287" y="222" fill="#1f2937" font-size="17" font-weight="400" text-anchor="start">唯一键</text>
+<g id="matching">
+<rect x="481" y="71" width="358" height="190" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="482" y="72" width="356" height="49" rx="12" fill="#ddf5eb" stroke="none"/>
+<rect x="482" y="103" width="356" height="18" rx="0" fill="#ddf5eb" stroke="none"/>
+<rect x="498" y="87" width="18" height="18" rx="3" fill="none" stroke="#07674f"/>
+<path d="M498 93h18 M505 93v12" stroke="#07674f" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="529" y="104" fill="#07674f" font-size="24" font-weight="700" text-anchor="start">matching</text>
+<text x="493" y="149" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="546" y="149" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">matching_id</text>
+<text x="826" y="149" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="159" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="493" y="180" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="518" y="180" fill="#07674f" font-size="14" font-weight="700" text-anchor="start">UK</text>
+<text x="546" y="180" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">book_id</text>
+<text x="826" y="180" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="190" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="493" y="211" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="546" y="211" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">demand_id</text>
+<text x="826" y="211" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="221" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="242" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">matched_at</text>
+<text x="826" y="242" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+</g>
+<g id="exchange">
+<rect x="928" y="40" width="358" height="221" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="929" y="41" width="356" height="49" rx="12" fill="#ddf5eb" stroke="none"/>
+<rect x="929" y="72" width="356" height="18" rx="0" fill="#ddf5eb" stroke="none"/>
+<rect x="945" y="56" width="18" height="18" rx="3" fill="none" stroke="#07674f"/>
+<path d="M945 62h18 M952 62v12" stroke="#07674f" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="976" y="73" fill="#07674f" font-size="24" font-weight="700" text-anchor="start">exchange</text>
+<text x="940" y="118" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="993" y="118" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">exchange_id</text>
+<text x="1273" y="118" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="128" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="940" y="149" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="965" y="149" fill="#07674f" font-size="14" font-weight="700" text-anchor="start">UK</text>
+<text x="993" y="149" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">matching_id</text>
+<text x="1273" y="149" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="159" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="180" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">created_at</text>
+<text x="1273" y="180" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+<rect x="942" y="190" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="211" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">completed_at</text>
+<text x="1273" y="211" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+<rect x="942" y="221" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="242" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">status</text>
+<text x="1273" y="242" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+</g>
+<g id="donated_book">
+<rect x="34" y="345" width="358" height="283" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="35" y="346" width="356" height="49" rx="12" fill="#e1efff" stroke="none"/>
+<rect x="35" y="377" width="356" height="18" rx="0" fill="#e1efff" stroke="none"/>
+<rect x="51" y="361" width="18" height="18" rx="3" fill="none" stroke="#1559a2"/>
+<path d="M51 367h18 M58 367v12" stroke="#1559a2" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="82" y="378" fill="#1559a2" font-size="24" font-weight="700" text-anchor="start">donated_book</text>
+<text x="46" y="423" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="99" y="423" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">book_id</text>
+<text x="379" y="423" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="48" y="433" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="99" y="454" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">title</text>
+<text x="379" y="454" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(100)</text>
+<rect x="48" y="464" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="99" y="485" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">author</text>
+<text x="379" y="485" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(100)</text>
+<rect x="48" y="495" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="99" y="516" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">subject</text>
+<text x="379" y="516" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(50)</text>
+<rect x="48" y="526" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="46" y="547" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="99" y="547" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">donor_id</text>
+<text x="379" y="547" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="48" y="557" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="99" y="578" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">donation_date</text>
+<text x="379" y="578" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATE</text>
+<rect x="48" y="588" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="99" y="609" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">status</text>
+<text x="379" y="609" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+</g>
+<g id="student">
+<rect x="481" y="376" width="358" height="159" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="482" y="377" width="356" height="49" rx="12" fill="#e1efff" stroke="none"/>
+<rect x="482" y="408" width="356" height="18" rx="0" fill="#e1efff" stroke="none"/>
+<rect x="498" y="392" width="18" height="18" rx="3" fill="none" stroke="#1559a2"/>
+<path d="M498 398h18 M505 398v12" stroke="#1559a2" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="529" y="409" fill="#1559a2" font-size="24" font-weight="700" text-anchor="start">student</text>
+<text x="493" y="454" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="546" y="454" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">student_id</text>
+<text x="826" y="454" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="464" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="485" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">name</text>
+<text x="826" y="485" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(50)</text>
+<rect x="495" y="495" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="516" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">gender</text>
+<text x="826" y="516" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">CHAR(1)</text>
+</g>
+<g id="demand">
+<rect x="928" y="345" width="358" height="314" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="929" y="346" width="356" height="49" rx="12" fill="#e1efff" stroke="none"/>
+<rect x="929" y="377" width="356" height="18" rx="0" fill="#e1efff" stroke="none"/>
+<rect x="945" y="361" width="18" height="18" rx="3" fill="none" stroke="#1559a2"/>
+<path d="M945 367h18 M952 367v12" stroke="#1559a2" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="976" y="378" fill="#1559a2" font-size="24" font-weight="700" text-anchor="start">demand</text>
+<text x="940" y="423" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="993" y="423" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">demand_id</text>
+<text x="1273" y="423" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="433" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="940" y="454" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="993" y="454" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">student_id</text>
+<text x="1273" y="454" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="464" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="485" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">title</text>
+<text x="1273" y="485" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(100)</text>
+<rect x="942" y="495" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="516" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">author</text>
+<text x="1273" y="516" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(100)</text>
+<rect x="942" y="526" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="547" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">subject</text>
+<text x="1273" y="547" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(50)</text>
+<rect x="942" y="557" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="578" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">quantity</text>
+<text x="1273" y="578" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">INT</text>
+<rect x="942" y="588" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="609" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">created_at</text>
+<text x="1273" y="609" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+<rect x="942" y="619" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="640" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">status</text>
+<text x="1273" y="640" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+</g>
+<g id="approval">
+<rect x="481" y="668" width="358" height="283" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="482" y="669" width="356" height="49" rx="12" fill="#fff1da" stroke="none"/>
+<rect x="482" y="700" width="356" height="18" rx="0" fill="#fff1da" stroke="none"/>
+<rect x="498" y="684" width="18" height="18" rx="3" fill="none" stroke="#925116"/>
+<path d="M498 690h18 M505 690v12" stroke="#925116" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="529" y="701" fill="#925116" font-size="24" font-weight="700" text-anchor="start">approval</text>
+<text x="493" y="746" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="546" y="746" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">approval_id</text>
+<text x="826" y="746" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="756" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="493" y="777" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="546" y="777" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">admin_id</text>
+<text x="826" y="777" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="787" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="493" y="808" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="546" y="808" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">book_id</text>
+<text x="826" y="808" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="818" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="493" y="839" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="546" y="839" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">demand_id</text>
+<text x="826" y="839" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="849" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="870" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">result</text>
+<text x="826" y="870" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="880" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="901" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">remarks</text>
+<text x="826" y="901" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(200)</text>
+<rect x="495" y="911" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="932" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">created_at</text>
+<text x="826" y="932" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+</g>
+<g id="admin">
+<rect x="481" y="1026" width="358" height="252" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="482" y="1027" width="356" height="49" rx="12" fill="#eeeaff" stroke="none"/>
+<rect x="482" y="1058" width="356" height="18" rx="0" fill="#eeeaff" stroke="none"/>
+<rect x="498" y="1042" width="18" height="18" rx="3" fill="none" stroke="#6345a3"/>
+<path d="M498 1048h18 M505 1048v12" stroke="#6345a3" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="529" y="1059" fill="#6345a3" font-size="24" font-weight="700" text-anchor="start">admin</text>
+<text x="493" y="1104" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="546" y="1104" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">admin_id</text>
+<text x="826" y="1104" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="1114" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="1135" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">name</text>
+<text x="826" y="1135" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(100)</text>
+<rect x="495" y="1145" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="493" y="1166" fill="#07674f" font-size="14" font-weight="700" text-anchor="start">UK</text>
+<text x="546" y="1166" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">phone_number</text>
+<text x="826" y="1166" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="495" y="1176" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="1197" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">password_hash</text>
+<text x="826" y="1197" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(255)</text>
+<rect x="495" y="1207" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="1228" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">created_at</text>
+<text x="826" y="1228" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+<rect x="495" y="1238" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="546" y="1259" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">status</text>
+<text x="826" y="1259" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+</g>
+<g id="system_admin">
+<rect x="34" y="1088" width="358" height="128" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="35" y="1089" width="356" height="49" rx="12" fill="#eeeaff" stroke="none"/>
+<rect x="35" y="1120" width="356" height="18" rx="0" fill="#eeeaff" stroke="none"/>
+<rect x="51" y="1104" width="18" height="18" rx="3" fill="none" stroke="#6345a3"/>
+<path d="M51 1110h18 M58 1110v12" stroke="#6345a3" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="82" y="1121" fill="#6345a3" font-size="24" font-weight="700" text-anchor="start">system_admin</text>
+<text x="46" y="1166" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="71" y="1166" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="99" y="1166" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">admin_id</text>
+<text x="379" y="1166" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="48" y="1176" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="99" y="1197" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">granted_at</text>
+<text x="379" y="1197" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+</g>
+<g id="statistics">
+<rect x="928" y="1026" width="358" height="252" rx="13" fill="#ffffff" stroke="#bbc8d5"/>
+<rect x="929" y="1027" width="356" height="49" rx="12" fill="#fff1da" stroke="none"/>
+<rect x="929" y="1058" width="356" height="18" rx="0" fill="#fff1da" stroke="none"/>
+<rect x="945" y="1042" width="18" height="18" rx="3" fill="none" stroke="#925116"/>
+<path d="M945 1048h18 M952 1048v12" stroke="#925116" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<text x="976" y="1059" fill="#925116" font-size="24" font-weight="700" text-anchor="start">statistics</text>
+<text x="940" y="1104" fill="#925116" font-size="14" font-weight="700" text-anchor="start">PK</text>
+<text x="993" y="1104" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">statistics_id</text>
+<text x="1273" y="1104" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="1114" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="940" y="1135" fill="#1559a2" font-size="14" font-weight="700" text-anchor="start">FK</text>
+<text x="993" y="1135" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">admin_id</text>
+<text x="1273" y="1135" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="1145" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="1166" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">report_created_at</text>
+<text x="1273" y="1166" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATETIME</text>
+<rect x="942" y="1176" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="1197" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">statistics_date</text>
+<text x="1273" y="1197" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">DATE</text>
+<rect x="942" y="1207" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="1228" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">statistics_type</text>
+<text x="1273" y="1228" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">VARCHAR(20)</text>
+<rect x="942" y="1238" width="330" height="1" rx="0" fill="#e5eaf0" stroke="none"/>
+<text x="993" y="1259" fill="#1f2937" font-size="18" font-weight="400" text-anchor="start">statistics_result</text>
+<text x="1273" y="1259" fill="#45596f" font-size="15" font-weight="400" text-anchor="end">INT</text>
+</g>
+<path d="M34 269h43" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(34 269) rotate(0)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<text x="84" y="275" fill="#1f2937" font-size="16" font-weight="400" text-anchor="start">仅一</text>
+<path d="M129 269h43" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(129 269) rotate(0)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<text x="179" y="275" fill="#1f2937" font-size="16" font-weight="400" text-anchor="start">零或一</text>
+<path d="M256 269h43" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(256 269) rotate(0)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<text x="306" y="275" fill="#1f2937" font-size="16" font-weight="400" text-anchor="start">零或多</text>
+<path d="M213 345 L213 311 L435 311 L435 180 L481 180" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(213 345) rotate(-90)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(481 180) rotate(180)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M1107 345 L1107 305 L800 305 L800 261" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(1107 345) rotate(-90)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(800 261) rotate(90)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M839 149 L928 149" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(839 149) rotate(0)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(928 149) rotate(180)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M481 454 L437 454 L437 547 L392 547" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(481 454) rotate(180)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<g transform="translate(392 547) rotate(0)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M839 454 L928 454" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(839 454) rotate(0)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(928 454) rotate(180)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M213 628 L213 808 L481 808" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(213 628) rotate(90)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<g transform="translate(481 808) rotate(180)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M1107 659 L1107 839 L839 839" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(1107 659) rotate(90)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<g transform="translate(839 839) rotate(0)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M660 1026 L660 951" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(660 1026) rotate(-90)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(660 951) rotate(90)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M481 1104 L437 1104 L437 1166 L392 1166" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(481 1104) rotate(180)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(392 1166) rotate(0)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+<path d="M839 1135 L928 1135" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<g transform="translate(839 1135) rotate(0)">
+<path d="M12 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<path d="M23 -10 V10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+</g>
+<g transform="translate(928 1135) rotate(180)">
+<path d="M1 -10 L20 0 L1 10" stroke="#54667b" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+<circle cx="28" cy="0" r="6" fill="#f6f8fa" stroke="#54667b" stroke-width="2.3"/>
+</g>
+</svg>
